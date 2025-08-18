@@ -1,0 +1,5 @@
+error: #[line_protocol(rename = "...")] can only be used once per field
+ --> tests/ui/derive/multiple_renames.rs:9:5
+  |
+9 |     example_tag: String,
+  |     ^^^^^^^^^^^

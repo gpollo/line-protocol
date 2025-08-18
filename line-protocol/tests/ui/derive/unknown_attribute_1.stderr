@@ -1,0 +1,5 @@
+error: unknown attribute 'bar'
+ --> tests/ui/derive/unknown_attribute_1.rs:7:8
+  |
+7 | struct Test {
+  |        ^^^^

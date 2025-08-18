@@ -1,0 +1,5 @@
+error: #[line_protocol(tag)] can only be used once per field
+ --> tests/ui/derive/duplicate_tag.rs:9:5
+  |
+9 |     example_tag: String,
+  |     ^^^^^^^^^^^

@@ -1,0 +1,5 @@
+error: #[line_protocol(measurement = "...")] must be defined once
+ --> tests/ui/derive/missing_measurement.rs:6:8
+  |
+6 | struct Test {
+  |        ^^^^

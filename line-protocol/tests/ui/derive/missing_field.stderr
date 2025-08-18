@@ -1,0 +1,5 @@
+error: #[line_protocol(field)] must be used on at least one field
+ --> tests/ui/derive/missing_field.rs:7:8
+  |
+7 | struct Test {
+  |        ^^^^

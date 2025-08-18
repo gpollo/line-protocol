@@ -1,0 +1,5 @@
+error: #[line_protocol(timestamp)] cannot be used with [line_protocol(field)]
+  --> tests/ui/derive/conflict_4.rs:11:5
+   |
+11 |     example_field: f32,
+   |     ^^^^^^^^^^^^^

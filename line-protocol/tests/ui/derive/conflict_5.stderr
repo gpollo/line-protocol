@@ -1,0 +1,5 @@
+error: #[line_protocol(tag)] cannot be used with [line_protocol(timestamp)]
+  --> tests/ui/derive/conflict_5.rs:13:5
+   |
+13 |     example_timestamp: SystemTime,
+   |     ^^^^^^^^^^^^^^^^^

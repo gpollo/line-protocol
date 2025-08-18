@@ -1,0 +1,5 @@
+error: unknown attribute 'bar'
+  --> tests/ui/derive/unknown_attribute_2.rs:11:5
+   |
+11 |     example_field: f32,
+   |     ^^^^^^^^^^^^^

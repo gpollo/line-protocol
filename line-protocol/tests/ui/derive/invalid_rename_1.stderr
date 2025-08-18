@@ -1,0 +1,5 @@
+error: #[line_protocol(timestamp)] cannot be used with #[line_protocol(rename = "...")]
+  --> tests/ui/derive/invalid_rename_1.rs:13:5
+   |
+13 |     example_timestamp: SystemTime,
+   |     ^^^^^^^^^^^^^^^^^

@@ -1,0 +1,5 @@
+error: #[line_protocol(timestamp)] cannot be used on multiple fields
+ --> tests/ui/derive/multiple_timestamps.rs:7:8
+  |
+7 | struct Test {
+  |        ^^^^

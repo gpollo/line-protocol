@@ -1,0 +1,5 @@
+error: #[line_protocol(tag)] cannot be used with [line_protocol(field)]
+  --> tests/ui/derive/conflict_3.rs:11:5
+   |
+11 |     example_field: f32,
+   |     ^^^^^^^^^^^^^

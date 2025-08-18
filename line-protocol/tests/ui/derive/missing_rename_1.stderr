@@ -1,0 +1,5 @@
+error: #[line_protocol(rename = "...")] must be used on an unnamed field
+ --> tests/ui/derive/missing_rename_1.rs:7:8
+  |
+7 | struct Test(
+  |        ^^^^

@@ -1,0 +1,5 @@
+error: #[line_protocol(timestamp)] cannot be used with #[line_protocol(rename = "...")]
+ --> tests/ui/derive/invalid_rename_2.rs:7:8
+  |
+7 | struct Test(
+  |        ^^^^

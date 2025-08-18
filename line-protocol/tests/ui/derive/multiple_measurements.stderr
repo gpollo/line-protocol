@@ -1,0 +1,5 @@
+error: #[line_protocol(measurement = "...")] can only be used once
+ --> tests/ui/derive/multiple_measurements.rs:8:8
+  |
+8 | struct Test {
+  |        ^^^^

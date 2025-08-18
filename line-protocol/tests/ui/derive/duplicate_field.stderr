@@ -1,0 +1,5 @@
+error: #[line_protocol(field)] can only be used once per field
+  --> tests/ui/derive/duplicate_field.rs:11:5
+   |
+11 |     example_field: f32,
+   |     ^^^^^^^^^^^^^
