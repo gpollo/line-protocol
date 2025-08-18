@@ -1,0 +1,5 @@
+error: unknown attribute 'bar'
+ --> tests/ui/derive_tag/unknown_attribute_2.rs:8:5
+  |
+8 |     HelloWorld,
+  |     ^^^^^^^^^^

@@ -1,0 +1,5 @@
+error: unknown attribute 'bar'
+ --> tests/ui/derive_tag/unknown_attribute_1.rs:5:6
+  |
+5 | enum Test {
+  |      ^^^^
