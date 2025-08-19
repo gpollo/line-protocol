@@ -1,5 +1,5 @@
 error: unknown attribute 'bar'
- --> tests/ui/derive_tag/unknown_attribute_1.rs:5:6
+ --> tests/ui/derive_tag/unknown_attribute_1.rs:4:33
   |
-5 | enum Test {
-  |      ^^^^
+4 | #[line_protocol(case = "snake", bar)]
+  |                                 ^^^

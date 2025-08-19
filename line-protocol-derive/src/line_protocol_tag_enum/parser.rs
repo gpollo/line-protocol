@@ -1,4 +1,5 @@
 use convert_case::{Case, Casing};
+use syn::meta::ParseNestedMeta;
 use syn::{Attribute, DataEnum, Error, Fields, Ident, LitStr, Variant};
 
 use crate::line_protocol_tag_enum::generator::{GeneratorImpl, GeneratorVariant, GeneratorVariantKind};
@@ -39,11 +40,9 @@ impl<'a> EnumVariantSettings<'a> {
         for attr in &variant.attrs {
             attr.parse_nested_meta(|meta| {
                 if meta.path.require_ident()? == "rename" {
-                    let value = meta.value()?;
-                    let literal = value.parse::<LitStr>()?;
-                    settings.set_rename(literal.value())?;
+                    settings.set_rename(&meta)?;
                 } else {
-                    Err(settings.error(&format!("unknown attribute '{}'", meta.path.require_ident()?)))?;
+                    return Err(meta.error(format!("unknown attribute '{}'", meta.path.require_ident()?)));
                 }
 
                 Ok(())
@@ -53,17 +52,13 @@ impl<'a> EnumVariantSettings<'a> {
         Ok(settings)
     }
 
-    fn set_rename(&mut self, value: String) -> Result<(), Error> {
-        let message = match self.rename.replace(value) {
-            None => return Ok(()),
-            Some(_) => "#[line_protocol(rename = \"...\")] can only be used once per field",
-        };
+    fn set_rename(&mut self, meta: &ParseNestedMeta) -> Result<(), Error> {
+        let litteral = meta.value()?.parse::<LitStr>()?.value();
 
-        Err(self.error(message))
-    }
-
-    fn error(&self, message: &str) -> Error {
-        Error::new(self.variant.ident.span(), message)
+        match self.rename.replace(litteral) {
+            None => Ok(()),
+            Some(_) => Err(meta.error("#[line_protocol(rename = \"...\")] can only be used once per field")),
+        }
     }
 
     fn generator(&'a self, case: &EnumCase) -> GeneratorVariant<'a> {
@@ -108,11 +103,9 @@ impl<'a> EnumSettings<'a> {
         for attr in attrs {
             attr.parse_nested_meta(|meta| {
                 if meta.path.require_ident()? == "case" {
-                    let value = meta.value()?;
-                    let literal = value.parse::<LitStr>()?;
-                    settings.set_case(literal.value())?;
+                    settings.set_case(&meta)?;
                 } else {
-                    Err(settings.error(&format!("unknown attribute '{}'", meta.path.require_ident()?)))?;
+                    return Err(meta.error(format!("unknown attribute '{}'", meta.path.require_ident()?)));
                 }
 
                 Ok(())
@@ -122,26 +115,27 @@ impl<'a> EnumSettings<'a> {
         Ok(settings)
     }
 
-    fn set_case(&mut self, value: String) -> Result<(), Error> {
-        let case = match value.as_str() {
+    fn set_case(&mut self, meta: &ParseNestedMeta) -> Result<(), Error> {
+        let value = meta.value()?;
+        let value_span = value.span();
+        let literal = value.parse::<LitStr>()?.value();
+
+        let case = match literal.as_str() {
             "kebab" => EnumCase::Kebab,
             "snake" => EnumCase::Snake,
             "pascal" => EnumCase::Pascal,
-            s => {
-                return Err(self.error(&format!("#[line_protocol(case = \"{}\")] isn't a valid case type", s)));
+            _ => {
+                return Err(Error::new(
+                    value_span,
+                    "#[line_protocol(case = \"...\")] received invalid case type",
+                ));
             }
         };
 
-        let message = match self.case.replace(case) {
-            None => return Ok(()),
-            Some(_) => "#[line_protocol(case = \"...\")] can only be used once",
-        };
-
-        Err(self.error(message))
-    }
-
-    fn error(&self, message: &str) -> Error {
-        Error::new(self.target.span(), message)
+        match self.case.replace(case) {
+            None => Ok(()),
+            Some(_) => Err(meta.error("#[line_protocol(case = \"...\")] can only be used once")),
+        }
     }
 
     pub fn generator(&'a self) -> GeneratorImpl<'a> {

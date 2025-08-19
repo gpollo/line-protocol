@@ -1,5 +1,5 @@
-error: #[line_protocol(case = "foo")] isn't a valid case type
- --> tests/ui/derive_tag/invalid_case.rs:5:6
+error: #[line_protocol(case = "...")] received invalid case type
+ --> tests/ui/derive_tag/invalid_case.rs:4:24
   |
-5 | enum Test {
-  |      ^^^^
+4 | #[line_protocol(case = "foo")]
+  |                        ^^^^^

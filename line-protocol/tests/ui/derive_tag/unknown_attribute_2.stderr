@@ -1,5 +1,5 @@
 error: unknown attribute 'bar'
- --> tests/ui/derive_tag/unknown_attribute_2.rs:8:5
+ --> tests/ui/derive_tag/unknown_attribute_2.rs:7:45
   |
-8 |     HelloWorld,
-  |     ^^^^^^^^^^
+7 |     #[line_protocol(rename = "hello_world", bar)]
+  |                                             ^^^
