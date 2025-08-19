@@ -24,7 +24,7 @@ pub struct GeneratorVariant<'a> {
     pub value: String,
 }
 
-impl<'a> ToTokens for GeneratorVariant<'a> {
+impl ToTokens for GeneratorVariant<'_> {
     fn to_tokens(&self, tokens: &mut proc_macro2::TokenStream) {
         let kind = &self.kind;
         let target = &self.target;
@@ -42,7 +42,7 @@ pub struct GeneratorImpl<'a> {
     pub variants: Vec<GeneratorVariant<'a>>,
 }
 
-impl<'a> ToTokens for GeneratorImpl<'a> {
+impl ToTokens for GeneratorImpl<'_> {
     fn to_tokens(&self, tokens: &mut proc_macro2::TokenStream) {
         let target = &self.target;
         let variants = &self.variants;
@@ -63,7 +63,7 @@ impl<'a> ToTokens for GeneratorImpl<'a> {
     }
 }
 
-impl<'a> GeneratorImpl<'a> {
+impl GeneratorImpl<'_> {
     pub fn tokenstream(&self) -> proc_macro2::TokenStream {
         quote!(#self)
     }
