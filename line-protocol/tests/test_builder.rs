@@ -4,7 +4,7 @@ use line_protocol::LineProtocolBuilder;
 
 #[test]
 fn test_builder_without_options() {
-    let timestamp = SystemTime::UNIX_EPOCH + Duration::from_millis(10) + Duration::from_nanos(99);
+    let timestamp = SystemTime::UNIX_EPOCH + Duration::from_millis(10) + Duration::from_micros(99);
 
     assert_eq!(
         LineProtocolBuilder::default()
@@ -17,13 +17,13 @@ fn test_builder_without_options() {
             .field("field4", "wow")
             .timestamp(&timestamp)
             .build(),
-        Some("test,tag1=foo,tag2=bar field1=123i,field2=32.2,field3=true,field4=\"wow\" 10000099".to_string()),
+        Some("test,tag1=foo,tag2=bar field1=123i,field2=32.2,field3=true,field4=\"wow\" 10099000".to_string()),
     );
 }
 
 #[test]
 fn test_builder_with_options() {
-    let timestamp = SystemTime::UNIX_EPOCH + Duration::from_millis(12) + Duration::from_nanos(59);
+    let timestamp = SystemTime::UNIX_EPOCH + Duration::from_millis(12) + Duration::from_micros(59);
 
     assert_eq!(
         LineProtocolBuilder::default()
@@ -36,7 +36,7 @@ fn test_builder_with_options() {
             .field("field4", &Option::<&str>::None)
             .timestamp(&timestamp)
             .build(),
-        Some("test,tag1=foo field1=123i,field3=true 12000059".to_string()),
+        Some("test,tag1=foo field1=123i,field3=true 12059000".to_string()),
     );
 
     assert_eq!(
@@ -50,7 +50,7 @@ fn test_builder_with_options() {
             .field("field4", &Option::<&str>::Some("wow"))
             .timestamp(&timestamp)
             .build(),
-        Some("test,tag2=bar field2=32.2,field4=\"wow\" 12000059".to_string()),
+        Some("test,tag2=bar field2=32.2,field4=\"wow\" 12059000".to_string()),
     );
 }
 

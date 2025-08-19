@@ -25,10 +25,10 @@ fn test_named_struct() {
             tag2: Some("bar".to_string()),
             field1: Some(1.23),
             field2: Some(4.56),
-            timestamp: SystemTime::UNIX_EPOCH + Duration::from_millis(10) + Duration::from_nanos(99),
+            timestamp: SystemTime::UNIX_EPOCH + Duration::from_millis(10) + Duration::from_micros(99),
         }
         .to_line_protocol(),
-        Some("test-named,tag1=foo,tag2=bar field1=1.23,field2=4.56 10000099".to_string()),
+        Some("test-named,tag1=foo,tag2=bar field1=1.23,field2=4.56 10099000".to_string()),
     );
 
     assert_eq!(
@@ -37,10 +37,10 @@ fn test_named_struct() {
             tag2: None,
             field1: Some(1.23),
             field2: Some(4.56),
-            timestamp: SystemTime::UNIX_EPOCH + Duration::from_millis(10) + Duration::from_nanos(99),
+            timestamp: SystemTime::UNIX_EPOCH + Duration::from_millis(10) + Duration::from_micros(99),
         }
         .to_line_protocol(),
-        Some("test-named,tag1=foo field1=1.23,field2=4.56 10000099".to_string()),
+        Some("test-named,tag1=foo field1=1.23,field2=4.56 10099000".to_string()),
     );
 
     assert_eq!(
@@ -49,10 +49,10 @@ fn test_named_struct() {
             tag2: Some("bar".to_string()),
             field1: Some(1.23),
             field2: None,
-            timestamp: SystemTime::UNIX_EPOCH + Duration::from_millis(10) + Duration::from_nanos(99),
+            timestamp: SystemTime::UNIX_EPOCH + Duration::from_millis(10) + Duration::from_micros(99),
         }
         .to_line_protocol(),
-        Some("test-named,tag1=foo,tag2=bar field1=1.23 10000099".to_string()),
+        Some("test-named,tag1=foo,tag2=bar field1=1.23 10099000".to_string()),
     );
 
     assert_eq!(
@@ -61,10 +61,10 @@ fn test_named_struct() {
             tag2: None,
             field1: Some(1.23),
             field2: None,
-            timestamp: SystemTime::UNIX_EPOCH + Duration::from_millis(10) + Duration::from_nanos(99),
+            timestamp: SystemTime::UNIX_EPOCH + Duration::from_millis(10) + Duration::from_micros(99),
         }
         .to_line_protocol(),
-        Some("test-named field1=1.23 10000099".to_string()),
+        Some("test-named field1=1.23 10099000".to_string()),
     );
 
     assert_eq!(
@@ -73,7 +73,7 @@ fn test_named_struct() {
             tag2: None,
             field1: None,
             field2: None,
-            timestamp: SystemTime::UNIX_EPOCH + Duration::from_millis(10) + Duration::from_nanos(99),
+            timestamp: SystemTime::UNIX_EPOCH + Duration::from_millis(10) + Duration::from_micros(99),
         }
         .to_line_protocol(),
         None,
