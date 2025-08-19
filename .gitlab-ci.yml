@@ -1,0 +1,111 @@
+stages:
+  - tool
+  - check
+  - release
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+include:
+  ################
+  # docker image #
+  ################
+  - component: $CI_SERVER_FQDN/gpollo/component-build-image/podman@v0.1.0
+    inputs:
+      job-name: image:rust
+      job-stage: tool
+      config-file: .gitlab/image-rust/config.yml
+  #################
+  # documentation #
+  #################
+  - local: '/.gitlab/templates/documentation.yml'
+    rules:
+      - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    inputs:
+      job-name: documentation
+      job-needs: [image:rust]
+      deploy-name: rustdoc/merge-request/${CI_MERGE_REQUEST_IID}
+      deploy-url: https://gpollo.gitlab.io/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/target/doc/line_protocol/index.html
+  - local: '/.gitlab/templates/documentation.yml'
+    rules:
+      - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    inputs:
+      job-name: documentation
+      job-needs: [image:rust]
+      deploy-name: rustdoc/branch/${CI_COMMIT_BRANCH}
+      deploy-url: https://gpollo.gitlab.io/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/target/doc/line_protocol/index.html
+  - local: '/.gitlab/templates/documentation.yml'
+    rules:
+      - if: $CI_COMMIT_TAG
+    inputs:
+      job-name: documentation
+      job-needs: [image:rust]
+      deploy-name: rustdoc/tag/${CI_COMMIT_TAG}
+      deploy-url: https://gpollo.gitlab.io/-/${CI_PROJECT_NAME}/-/jobs/${CI_JOB_ID}/artifacts/target/doc/line_protocol/index.html
+
+##############
+# check jobs #
+##############
+
+# rustup component add llvm-tools-preview
+
+audit:
+  needs: [image:rust]
+  stage: check
+  image: ${CI_REGISTRY_IMAGE}/rust:0.1.0-${CI_COMMIT_SHORT_SHA}
+  script:
+    - time cargo audit
+
+format:
+  needs: [image:rust]
+  stage: check
+  image: ${CI_REGISTRY_IMAGE}/rust:0.1.0-${CI_COMMIT_SHORT_SHA}
+  script:
+    - time cargo fmt --check
+
+clippy:
+  needs: [image:rust]
+  stage: check
+  image: ${CI_REGISTRY_IMAGE}/rust:0.1.0-${CI_COMMIT_SHORT_SHA}
+  script:
+    - time cargo clippy --release -- -D warnings
+
+test:
+  needs: [image:rust]
+  stage: check
+  image: ${CI_REGISTRY_IMAGE}/rust:0.1.0-${CI_COMMIT_SHORT_SHA}
+  script:
+    - time cargo test --release
+
+################
+# release jobs #
+################
+
+cargo:
+  dependencies: []
+  stage: release
+  image: ${CI_REGISTRY_IMAGE}/rust:0.1.0-${CI_COMMIT_SHORT_SHA}
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+      when: never
+    - if: $CI_COMMIT_BRANCH == "master"
+      when: manual
+  manual_confirmation: 'Are you sure you want to publish to crates.io?'
+  script:
+    - ./.gitlab/publish-crates.sh
+
+gitlab:
+  dependencies: []
+  stage: release
+  image: ${CI_REGISTRY_IMAGE}/rust:0.1.0-${CI_COMMIT_SHORT_SHA}
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+      when: never
+    - if: $CI_COMMIT_BRANCH == "master"
+      when: manual
+  manual_confirmation: 'Are you sure you want to create a Gitlab release?'
+  script:
+    - ./.gitlab/release-gitlab.sh

@@ -1,0 +1,29 @@
+spec:
+  inputs:
+    job-name:
+      type: string
+    job-needs:
+      type: array
+      default: []
+    job-stage:
+      type: string
+      default: check
+    deploy-name:
+      type: string
+    deploy-url:
+      type: string
+
+---
+
+$[[ inputs.job-name ]]:
+  needs: $[[ inputs.job-needs ]]
+  stage: $[[ inputs.job-stage ]]
+  image: ${CI_REGISTRY_IMAGE}/rust:0.1.0-${CI_COMMIT_SHORT_SHA}
+  script:
+    - time cargo doc
+  artifacts:
+    paths:
+      - target/doc/
+  environment:
+    name: $[[ inputs.deploy-name ]]
+    url: $[[ inputs.deploy-url ]]
