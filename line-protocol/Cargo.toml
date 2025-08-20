@@ -1,5 +1,9 @@
 [package]
 name = "line-protocol"
+description = "Implementation of Influx's line protocol"
+homepage = "https://gitlab.com/gpollo/line-protocol"
+repository = "https://gitlab.com/gpollo/line-protocol"
+license = "GPL-3.0-or-later"
 version = "0.1.0"
 edition = "2024"
 
